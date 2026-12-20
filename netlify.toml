@@ -1,6 +1,7 @@
 [build.environment]
-  # The storage bucket name ("roddo-archives") is not a secret: it is the default
-  # in nuxt.config.ts and is referenced in the SQL schema and server code. Exclude it
-  # from secrets scanning so it no longer fails the build. Real secrets
+  # The storage bucket name is not a secret: it is public (it appears in every public
+  # file URL served to visitors), it is the default in nuxt.config.ts, and the SQL
+  # schema must name it to create the bucket. Both env vars that hold it are excluded
+  # from secrets scanning so they no longer fail the build. Real secrets
   # (NUXT_SUPABASE_SECRET_KEY, NUXT_SUPABASE_PUBLISHABLE_KEY, …) are still scanned.
-  SECRETS_SCAN_OMIT_KEYS = "NUXT_SUPABASE_BUCKET"
+  SECRETS_SCAN_OMIT_KEYS = "NUXT_SUPABASE_BUCKET,SUPABASE_STORAGE_BUCKET"
