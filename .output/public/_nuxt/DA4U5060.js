@@ -1,0 +1,1 @@
+import{_ as e,u as t,v as n}from"#entry";var r=e(e=>{if(!t().value)return n({path:`/login`,query:{redirect:e.fullPath}})});export{r as default};

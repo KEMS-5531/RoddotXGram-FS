@@ -1,0 +1,147 @@
+{
+  "compilerOptions": {
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "jsx": "preserve",
+    "allowSyntheticDefaultImports": true,
+    "jsxFactory": "h",
+    "jsxFragmentFactory": "Fragment",
+    "paths": {
+      "#imports": [
+        "./types/nitro-imports"
+      ],
+      "~/*": [
+        "../app/*"
+      ],
+      "@/*": [
+        "../app/*"
+      ],
+      "~~/*": [
+        "../*"
+      ],
+      "@@/*": [
+        "../*"
+      ],
+      "@nuxt/schema": [
+        "../node_modules/.pnpm/@nuxt+schema@4.7.1/node_modules/@nuxt/schema"
+      ],
+      "nuxt": [
+        "../node_modules/.pnpm/nuxt@4.7.1_@babel+plugin-syntax-jsx@7.29.17_@babel+core@7.29.20_supports-color@10.2.2___f790464c6e5b1c9c5bee859ec777715c/node_modules/nuxt"
+      ],
+      "@unhead/vue": [
+        "../node_modules/@unhead/vue"
+      ],
+      "@vue/runtime-core": [
+        "../node_modules/@vue/runtime-core"
+      ],
+      "@vue/compiler-sfc": [
+        "../node_modules/@vue/compiler-sfc"
+      ],
+      "vite/client": [
+        "../node_modules/vite/client"
+      ],
+      "defu": [
+        "../node_modules/defu"
+      ],
+      "consola": [
+        "../node_modules/consola"
+      ],
+      "ofetch": [
+        "../node_modules/ofetch"
+      ],
+      "nuxt/schema": [
+        "../node_modules/.pnpm/@nuxt+schema@4.7.1/node_modules/@nuxt/schema"
+      ],
+      "nitropack/types": [
+        "../node_modules/.pnpm/nitropack@2.14.0_acorn@8.19.2_bare-buffer@3.7.4_rolldown@1.5.1_srvx@1.0.10_supports-col_a6297c31f2dfaa88aab07add588d9a81/node_modules/nitropack/types"
+      ],
+      "nitropack/runtime": [
+        "../node_modules/.pnpm/nitropack@2.14.0_acorn@8.19.2_bare-buffer@3.7.4_rolldown@1.5.1_srvx@1.0.10_supports-col_a6297c31f2dfaa88aab07add588d9a81/node_modules/nitropack/runtime"
+      ],
+      "nitropack": [
+        "../node_modules/.pnpm/nitropack@2.14.0_acorn@8.19.2_bare-buffer@3.7.4_rolldown@1.5.1_srvx@1.0.10_supports-col_a6297c31f2dfaa88aab07add588d9a81/node_modules/nitropack"
+      ],
+      "h3": [
+        "../node_modules/.pnpm/h3@1.15.11/node_modules/h3"
+      ],
+      "crossws": [
+        "../node_modules/.pnpm/crossws@0.3.5/node_modules/crossws"
+      ],
+      "#shared": [
+        "../shared"
+      ],
+      "#shared/*": [
+        "../shared/*"
+      ],
+      "#server": [
+        "../server"
+      ],
+      "#server/*": [
+        "../server/*"
+      ],
+      "#build": [
+        "./"
+      ],
+      "#build/*": [
+        "./*"
+      ],
+      "#internal/nuxt/paths": [
+        "../node_modules/.pnpm/@nuxt+nitro-server@4.7.1_82053a1579faf97e1dd699da94c3e4b0/node_modules/@nuxt/nitro-server/dist/runtime/utils/paths"
+      ],
+      "nuxt/app": [
+        "../node_modules/.pnpm/nuxt@4.7.1_@babel+plugin-syntax-jsx@7.29.17_@babel+core@7.29.20_supports-color@10.2.2___f790464c6e5b1c9c5bee859ec777715c/node_modules/nuxt/dist/app"
+      ],
+      "nuxt/app/*": [
+        "../node_modules/.pnpm/nuxt@4.7.1_@babel+plugin-syntax-jsx@7.29.17_@babel+core@7.29.20_supports-color@10.2.2___f790464c6e5b1c9c5bee859ec777715c/node_modules/nuxt/dist/app/*"
+      ],
+      "#unhead/composables": [
+        "../node_modules/.pnpm/nuxt@4.7.1_@babel+plugin-syntax-jsx@7.29.17_@babel+core@7.29.20_supports-color@10.2.2___f790464c6e5b1c9c5bee859ec777715c/node_modules/nuxt/dist/head/runtime/composables"
+      ],
+      "#app/island-hash": [
+        "../node_modules/.pnpm/nuxt@4.7.1_@babel+plugin-syntax-jsx@7.29.17_@babel+core@7.29.20_supports-color@10.2.2___f790464c6e5b1c9c5bee859ec777715c/node_modules/nuxt/dist/app/island-hash"
+      ],
+      "#app/island-props": [
+        "../node_modules/.pnpm/nuxt@4.7.1_@babel+plugin-syntax-jsx@7.29.17_@babel+core@7.29.20_supports-color@10.2.2___f790464c6e5b1c9c5bee859ec777715c/node_modules/nuxt/dist/app/island-props"
+      ],
+      "#app/internal/*": [
+        "../node_modules/.pnpm/nuxt@4.7.1_@babel+plugin-syntax-jsx@7.29.17_@babel+core@7.29.20_supports-color@10.2.2___f790464c6e5b1c9c5bee859ec777715c/node_modules/nuxt/dist/app/internal/*"
+      ],
+      "#app/types": [
+        "../node_modules/.pnpm/nuxt@4.7.1_@babel+plugin-syntax-jsx@7.29.17_@babel+core@7.29.20_supports-color@10.2.2___f790464c6e5b1c9c5bee859ec777715c/node_modules/nuxt/dist/app/types"
+      ],
+      "@nuxt/nitro-server/request-types": [
+        "../node_modules/.pnpm/@nuxt+nitro-server@4.7.1_82053a1579faf97e1dd699da94c3e4b0/node_modules/@nuxt/nitro-server/dist/request-types"
+      ]
+    },
+    "lib": [
+      "esnext",
+      "webworker",
+      "dom.iterable"
+    ],
+    "noUncheckedIndexedAccess": true,
+    "allowArbitraryExtensions": true,
+    "allowImportingTsExtensions": true,
+    "tsBuildInfoFile": "./cache/typecheck/tsconfig.server.tsbuildinfo"
+  },
+  "include": [
+    "./types/nitro-nuxt.d.ts",
+    "../node_modules/@nuxt/telemetry/runtime/server",
+    "../node_modules/@nuxt/telemetry/dist/runtime/server",
+    "../server/**/*",
+    "../shared/**/*.d.ts",
+    "./types/nitro.d.ts"
+  ],
+  "exclude": [
+    "../node_modules",
+    "../node_modules/.pnpm/nuxt@4.7.1_@babel+plugin-syntax-jsx@7.29.17_@babel+core@7.29.20_supports-color@10.2.2___f790464c6e5b1c9c5bee859ec777715c/node_modules/nuxt/node_modules",
+    "../node_modules/@nuxt/telemetry/node_modules",
+    "../dist"
+  ]
+}

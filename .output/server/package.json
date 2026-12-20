@@ -1,0 +1,25 @@
+{
+  "name": "roddotxgram-prod",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@supabase/auth-js": "2.120.1",
+    "@supabase/functions-js": "2.120.1",
+    "@supabase/phoenix": "0.4.5",
+    "@supabase/postgrest-js": "2.120.1",
+    "@supabase/realtime-js": "2.120.1",
+    "@supabase/storage-js": "2.120.1",
+    "@supabase/supabase-js": "2.120.1",
+    "@vue/devtools-api": "6.6.4",
+    "devalue": "6.0.4",
+    "hookable": "6.1.2",
+    "iceberg-js": "0.8.1",
+    "nostics": "1.4.0",
+    "tslib": "2.8.1",
+    "ufo": "1.6.4",
+    "unhead": "3.5.5",
+    "vue-bundle-renderer": "2.5.0",
+    "vue-router": "4.6.5"
+  }
+}

@@ -1,0 +1,1 @@
+import{_ as e,u as t,v as n}from"#entry";var r=e(e=>{if(t().value){let t=typeof e.query.redirect==`string`&&e.query.redirect.startsWith(`/`)?e.query.redirect:`/tableau-de-bord`;return n(t)}});export{r as default};

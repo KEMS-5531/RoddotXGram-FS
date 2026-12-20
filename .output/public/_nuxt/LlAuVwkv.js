@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{d as e,f as t,u as n}from"#entry";function r(){let r=t(`messages:unread`,()=>0),i=n();return{count:r,refresh:async function(){if(!i.value)r.value=0;else try{let t=await e(`/api/messages/unread`);r.value=Number(t.count)||0}catch{}}}}export{r as t};

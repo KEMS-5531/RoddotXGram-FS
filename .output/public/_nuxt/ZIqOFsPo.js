@@ -1,0 +1,1 @@
+import{_ as e,u as t,v as n}from"#entry";var r=e(()=>{let e=t();if(!e.value)return n({path:`/login`,query:{redirect:`/admin`}});if(e.value.role!==`admin`)return n(`/tableau-de-bord`)});export{r as default};

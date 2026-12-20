@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+function e(e,t=`Une erreur est survenue. Réessayez.`){let n=e;return n?.data?.data?.message||n?.data?.message||n?.data?.statusMessage||n?.statusMessage||t}function t(e){let t=e;return t?.statusCode===404||t?.status===404||t?.statusMessage===`Not Found`}export{t as n,e as t};
