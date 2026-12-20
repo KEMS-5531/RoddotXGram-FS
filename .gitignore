@@ -1,4 +1,6 @@
 # Nuxt
+.nuxt
+.output
 .data
 dist
 node_modules
