@@ -1,0 +1,966 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+/* Polices locales — Fraunces (titres), Public Sans (texte), JetBrains Mono (repères) */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/Fraunces-italic-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/Fraunces-italic-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/Fraunces-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/Fraunces-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/Fraunces-normal-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/Fraunces-normal-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/Fraunces-normal-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/Fraunces-normal-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/JetBrainsMono-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/JetBrainsMono-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/JetBrainsMono-normal-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/JetBrainsMono-normal-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/PublicSans-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/PublicSans-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/PublicSans-normal-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/PublicSans-normal-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/PublicSans-normal-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/PublicSans-normal-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* -------------------------------------------------------------------------- */
+/*  Thèmes Roddotxgram — papier, encre et accents sourds                      */
+/*  Ardoise · Océan · Forêt · Prune — clair et sombre                         */
+/* -------------------------------------------------------------------------- */
+
+@plugin "daisyui/theme" {
+  name: "roddo-ardoise-light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #f4efe3;
+  --color-base-200: #ece4d4;
+  --color-base-300: #cabfa8;
+  --color-base-content: #1a1712;
+  --color-primary: #bf3b2b;
+  --color-primary-content: #fff7ee;
+  --color-secondary: #24408e;
+  --color-secondary-content: #eef2ff;
+  --color-accent: #d99a2b;
+  --color-accent-content: #241a06;
+  --color-neutral: #1a1712;
+  --color-neutral-content: #f4efe3;
+  --color-info: #24408e;
+  --color-info-content: #eef2ff;
+  --color-success: #3f6b4a;
+  --color-success-content: #eef7ee;
+  --color-warning: #a66a12;
+  --color-warning-content: #fff6e6;
+  --color-error: #a33027;
+  --color-error-content: #fff1ee;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "roddo-ardoise-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #13110e;
+  --color-base-200: #1b1813;
+  --color-base-300: #3a342a;
+  --color-base-content: #f2ecdd;
+  --color-primary: #f0745f;
+  --color-primary-content: #1b0a06;
+  --color-secondary: #93a9e6;
+  --color-secondary-content: #0b1330;
+  --color-accent: #e8b45a;
+  --color-accent-content: #241a06;
+  --color-neutral: #2a2620;
+  --color-neutral-content: #f2ecdd;
+  --color-info: #93a9e6;
+  --color-info-content: #0b1330;
+  --color-success: #9cc4a6;
+  --color-success-content: #0f1e13;
+  --color-warning: #e8b45a;
+  --color-warning-content: #241a06;
+  --color-error: #f08c80;
+  --color-error-content: #2a0d0a;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "roddo-ocean-light";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #eef1f6;
+  --color-base-200: #e3e8f1;
+  --color-base-300: #c3ccdd;
+  --color-base-content: #151b28;
+  --color-primary: #1f4bb8;
+  --color-primary-content: #f0f4ff;
+  --color-secondary: #b24a3a;
+  --color-secondary-content: #fff2ee;
+  --color-accent: #d99a2b;
+  --color-accent-content: #241a06;
+  --color-neutral: #151b28;
+  --color-neutral-content: #eef1f6;
+  --color-info: #1f4bb8;
+  --color-info-content: #f0f4ff;
+  --color-success: #3f6b4a;
+  --color-success-content: #eef7ee;
+  --color-warning: #a66a12;
+  --color-warning-content: #fff6e6;
+  --color-error: #a33027;
+  --color-error-content: #fff1ee;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "roddo-ocean-dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #0d1320;
+  --color-base-200: #141c2c;
+  --color-base-300: #2c3a52;
+  --color-base-content: #e9eefb;
+  --color-primary: #93b0ff;
+  --color-primary-content: #0a1330;
+  --color-secondary: #e59a88;
+  --color-secondary-content: #2a0f0a;
+  --color-accent: #e8b45a;
+  --color-accent-content: #241a06;
+  --color-neutral: #1e2636;
+  --color-neutral-content: #e9eefb;
+  --color-info: #93b0ff;
+  --color-info-content: #0a1330;
+  --color-success: #9cc4a6;
+  --color-success-content: #0f1e13;
+  --color-warning: #e8b45a;
+  --color-warning-content: #241a06;
+  --color-error: #f08c80;
+  --color-error-content: #2a0d0a;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "roddo-foret-light";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #eef1e7;
+  --color-base-200: #e4e8d9;
+  --color-base-300: #c4cbae;
+  --color-base-content: #1a2016;
+  --color-primary: #3f6b4a;
+  --color-primary-content: #f2f8ef;
+  --color-secondary: #a8552f;
+  --color-secondary-content: #fff3ec;
+  --color-accent: #c9a227;
+  --color-accent-content: #241a06;
+  --color-neutral: #1a2016;
+  --color-neutral-content: #eef1e7;
+  --color-info: #24408e;
+  --color-info-content: #eef2ff;
+  --color-success: #3f6b4a;
+  --color-success-content: #eef7ee;
+  --color-warning: #a66a12;
+  --color-warning-content: #fff6e6;
+  --color-error: #a33027;
+  --color-error-content: #fff1ee;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "roddo-foret-dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #0f140e;
+  --color-base-200: #161d14;
+  --color-base-300: #303a2b;
+  --color-base-content: #eaf0e3;
+  --color-primary: #9cc4a6;
+  --color-primary-content: #0f1e13;
+  --color-secondary: #e0a080;
+  --color-secondary-content: #2a1206;
+  --color-accent: #e8c56a;
+  --color-accent-content: #241a06;
+  --color-neutral: #232b1f;
+  --color-neutral-content: #eaf0e3;
+  --color-info: #93a9e6;
+  --color-info-content: #0b1330;
+  --color-success: #9cc4a6;
+  --color-success-content: #0f1e13;
+  --color-warning: #e8c56a;
+  --color-warning-content: #241a06;
+  --color-error: #f08c80;
+  --color-error-content: #2a0d0a;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "roddo-prune-light";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #f4eef1;
+  --color-base-200: #ece2e8;
+  --color-base-300: #d0bfc9;
+  --color-base-content: #231823;
+  --color-primary: #7a3b5e;
+  --color-primary-content: #fdf2f8;
+  --color-secondary: #2f5d6e;
+  --color-secondary-content: #eef8fb;
+  --color-accent: #c98a2e;
+  --color-accent-content: #241a06;
+  --color-neutral: #231823;
+  --color-neutral-content: #f4eef1;
+  --color-info: #2f5d6e;
+  --color-info-content: #eef8fb;
+  --color-success: #3f6b4a;
+  --color-success-content: #eef7ee;
+  --color-warning: #a66a12;
+  --color-warning-content: #fff6e6;
+  --color-error: #a33027;
+  --color-error-content: #fff1ee;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "roddo-prune-dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #150f15;
+  --color-base-200: #1d161d;
+  --color-base-300: #382b38;
+  --color-base-content: #f0e8f0;
+  --color-primary: #d7a0c0;
+  --color-primary-content: #2a0f20;
+  --color-secondary: #8fbcc9;
+  --color-secondary-content: #0a2028;
+  --color-accent: #e8b45a;
+  --color-accent-content: #241a06;
+  --color-neutral: #2a1f2a;
+  --color-neutral-content: #f0e8f0;
+  --color-info: #8fbcc9;
+  --color-info-content: #0a2028;
+  --color-success: #9cc4a6;
+  --color-success-content: #0f1e13;
+  --color-warning: #e8b45a;
+  --color-warning-content: #241a06;
+  --color-error: #f08c80;
+  --color-error-content: #2a0d0a;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: var(--color-base-100);
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-base-content) 7%, transparent) 1px,
+      transparent 1.2px
+    );
+    background-size: 22px 22px;
+    color: var(--color-base-content);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern", "liga";
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-primary) 26%, transparent);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--color-base-content) 16%, transparent) transparent;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.03;
+  }
+
+  .display-italic {
+    font-family: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+  }
+
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--color-base-content) 58%, transparent);
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 0.5rem;
+    height: 2px;
+    margin-right: 0.45rem;
+    vertical-align: 0.18em;
+    background-color: var(--color-primary);
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule {
+    border-top: 1px solid var(--color-base-300);
+  }
+
+  .rule-b {
+    border-bottom: 1px solid var(--color-base-300);
+  }
+
+  .field {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 32%, transparent);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.55rem 0;
+    color: var(--color-base-content);
+    font-size: 0.9375rem;
+    outline: none;
+    caret-color: var(--color-primary);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .field::placeholder {
+    color: color-mix(in oklab, var(--color-base-content) 38%, transparent);
+  }
+
+  .field:focus {
+    border-bottom-color: var(--color-primary);
+    box-shadow: 0 1px 0 0 var(--color-primary);
+  }
+
+  .field:disabled {
+    opacity: 0.55;
+  }
+
+  select.field {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 12px) 55%, calc(100% - 6px) 55%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 1.5rem;
+  }
+
+  .label-mono {
+    display: block;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+    margin-bottom: 0.35rem;
+  }
+
+  .btn {
+    border-radius: 0;
+    box-shadow: none;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    --btn-shadow: none;
+  }
+
+  .btn-neutral:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  [data-theme$="-dark"] .btn-neutral {
+    background-color: var(--color-base-content);
+    border-color: var(--color-base-content);
+    color: var(--color-base-100);
+  }
+
+  [data-theme$="-dark"] .btn-neutral:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  .btn-outline {
+    border-color: var(--color-base-content);
+    color: var(--color-base-content);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-base-content);
+    border-color: var(--color-base-content);
+    color: var(--color-base-100);
+  }
+
+  .badge {
+    border-radius: 0;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-inline: 0.45rem;
+  }
+
+  .card-line {
+    border: 1px solid var(--color-base-300);
+    border-radius: 0;
+    background-color: var(--color-base-100);
+  }
+
+  .stamp {
+    display: inline-block;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1.5px solid currentColor;
+    padding: 0.3rem 0.55rem;
+    color: var(--color-primary);
+  }
+
+  .prose-carnet {
+    font-size: 1rem;
+    line-height: 1.78;
+    color: color-mix(in oklab, var(--color-base-content) 86%, transparent);
+  }
+
+  .prose-carnet p + p {
+    margin-top: 0.95rem;
+  }
+
+  .prose-carnet h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-top: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-base-content);
+  }
+
+  .prose-carnet ul {
+    margin-top: 0.6rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+
+  .prose-carnet li + li {
+    margin-top: 0.3rem;
+  }
+
+  .prose-carnet strong {
+    font-weight: 600;
+    color: var(--color-base-content);
+  }
+
+  .prose-carnet h2,
+  .prose-carnet h4 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    margin-top: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-base-content);
+  }
+
+  .prose-carnet h2 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
+  .prose-carnet h4 {
+    font-size: 1.1rem;
+  }
+
+  .prose-carnet ul,
+  .prose-carnet ol {
+    margin-top: 0.7rem;
+    margin-bottom: 0.7rem;
+    padding-left: 1.35rem;
+  }
+
+  .prose-carnet ul {
+    list-style: square;
+  }
+
+  .prose-carnet ol {
+    list-style: decimal;
+  }
+
+  .prose-carnet li + li {
+    margin-top: 0.3rem;
+  }
+
+  .prose-carnet blockquote {
+    margin: 1.2rem 0;
+    border-left: 3px solid var(--color-primary);
+    padding: 0.35rem 1rem;
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--color-base-content);
+  }
+
+  .prose-carnet a:not(.dl-btn) {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose-carnet code {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.85em;
+    background-color: var(--color-base-200);
+    border: 1px solid var(--color-base-300);
+    padding: 0.1rem 0.3rem;
+  }
+
+  .prose-carnet pre {
+    margin: 1.1rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--color-base-300);
+    background-color: var(--color-base-200);
+    padding: 0.9rem 1rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.82rem;
+    line-height: 1.65;
+  }
+
+  .prose-carnet pre code {
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  .prose-carnet hr {
+    margin: 1.6rem 0;
+    border-color: var(--color-base-300);
+  }
+
+  .prose-carnet .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0.35rem 0.5rem 0;
+    border: 1px solid var(--color-base-content);
+    background-color: var(--color-base-content);
+    color: var(--color-base-100);
+    padding: 0.55rem 0.95rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .prose-carnet .dl-btn:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  .prose-compact {
+    line-height: 1.6;
+  }
+
+  .rich-shell {
+    border: 1px solid var(--color-base-300);
+    background-color: var(--color-base-100);
+    transition: border-color 0.15s ease;
+  }
+
+  .rich-shell.is-focused {
+    border-color: var(--color-base-content);
+  }
+
+  .rich-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem;
+    border-bottom: 1px solid var(--color-base-300);
+    background-color: var(--color-base-200);
+    padding: 0.35rem 0.45rem;
+  }
+
+  .rich-toolbar button {
+    cursor: pointer;
+    border: 1px solid transparent;
+    padding: 0.3rem 0.5rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .rich-toolbar button:hover {
+    border-color: var(--color-base-content);
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+  }
+
+  .rich-sep {
+    display: inline-block;
+    width: 1px;
+    height: 1rem;
+    margin-inline: 0.25rem;
+    background-color: var(--color-base-300);
+  }
+
+  .rich-editor {
+    position: relative;
+    overflow-y: auto;
+    max-height: 560px;
+    padding: 1.1rem 1.25rem;
+    outline: none;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--color-base-content);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      color-mix(in oklab, var(--color-base-content) 6%, transparent) 27px,
+      color-mix(in oklab, var(--color-base-content) 6%, transparent) 28px
+    );
+    background-position: 0 0.65rem;
+  }
+
+  .rich-editor:empty::before {
+    content: attr(data-placeholder);
+    pointer-events: none;
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    color: color-mix(in oklab, var(--color-base-content) 38%, transparent);
+  }
+
+  .rich-editor p + p {
+    margin-top: 0.8rem;
+  }
+
+  .rich-editor h2,
+  .rich-editor h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    color: var(--color-base-content);
+  }
+
+  .rich-editor h2 {
+    margin: 1.1rem 0 0.45rem;
+    font-size: 1.55rem;
+    line-height: 1.2;
+  }
+
+  .rich-editor h3 {
+    margin: 0.95rem 0 0.35rem;
+    font-size: 1.22rem;
+    line-height: 1.3;
+  }
+
+  .rich-editor ul {
+    margin: 0.6rem 0;
+    padding-left: 1.3rem;
+    list-style: square;
+  }
+
+  .rich-editor ol {
+    margin: 0.6rem 0;
+    padding-left: 1.4rem;
+    list-style: decimal;
+  }
+
+  .rich-editor blockquote {
+    margin: 0.9rem 0;
+    border-left: 3px solid var(--color-primary);
+    padding: 0.25rem 0.85rem;
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-size: 1.08rem;
+  }
+
+  .rich-editor a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .rich-editor a.dl-btn {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-base-content);
+    background-color: var(--color-base-content);
+    color: var(--color-base-100);
+    padding: 0.4rem 0.75rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .paper-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      color-mix(in oklab, var(--color-base-content) 8%, transparent) 27px,
+      color-mix(in oklab, var(--color-base-content) 8%, transparent) 28px
+    );
+  }
+
+  .card-print {
+    position: relative;
+    border: 1px solid var(--color-base-content);
+    background-color: var(--color-base-100);
+    box-shadow: 6px 6px 0 0 var(--color-base-300);
+  }
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.16s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
+}
