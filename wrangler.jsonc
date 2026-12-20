@@ -10,14 +10,5 @@
   },
   "observability": {
     "enabled": true
-  },
-
-  "vars": {
-    "NUXT_SUPABASE_BUCKET": "roddo-archives",
-    "NUXT_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_eK493kOQLMxh6led6SbUAQ_th4otUtO",
-    "NUXT_SUPABASE_URL": "https://gwxwgkxtxxrshxwcvwnq.supabase.co",
-    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_eK493kOQLMxh6led6SbUAQ_th4otUtO",
-    "SUPABASE_STORAGE_BUCKET": "roddo-archives",
-    "SUPABASE_URL": "https://gwxwgkxtxxrshxwcvwnq.supabase.co"
-  },
+  }
 }
