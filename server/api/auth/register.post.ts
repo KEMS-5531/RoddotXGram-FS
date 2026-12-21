@@ -71,6 +71,7 @@ export default defineEventHandler(async (event) => {
   await createSession(event, user.id)
 
   let emailSent = false
+  let emailError: string | undefined
   let devVerificationUrl: string | undefined
   try {
     const result = await sendVerificationEmail(event, user)
@@ -78,11 +79,13 @@ export default defineEventHandler(async (event) => {
     devVerificationUrl = result.devUrl
   } catch (mailError) {
     console.error('[email]', mailError)
+    emailError = mailError instanceof Error ? mailError.message : undefined
   }
 
   return {
     user,
     emailSent,
+    ...(emailError ? { emailError } : {}),
     ...(devVerificationUrl ? { devVerificationUrl } : {})
   }
 })

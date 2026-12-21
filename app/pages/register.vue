@@ -36,7 +36,7 @@ async function submit() {
   }
   loading.value = true
   try {
-    const user = await register({
+    const res = await register({
       pseudo: cleanPseudo,
       email: email.value.trim().toLowerCase(),
       password: password.value
@@ -45,7 +45,15 @@ async function submit() {
       typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/')
         ? route.query.redirect
         : '/tableau-de-bord'
-    toast.success(`Bienvenue, ${user.pseudo}. Vérifiez votre e-mail pour débloquer les messages.`)
+    if (res.emailSent) {
+      toast.success(`Bienvenue, ${res.user.pseudo}. Vérifiez votre e-mail pour débloquer les messages.`)
+    } else if (res.emailError) {
+      toast.error(`Compte créé, mais l’e-mail de confirmation n’a pas pu être envoyé : ${res.emailError}`)
+    } else {
+      toast.info(
+        'Compte créé. Le service d’envoi d’e-mails n’est pas configuré : demandez à un administrateur de confirmer votre adresse.'
+      )
+    }
     await navigateTo(redirect)
   } catch (e) {
     error.value = apiErrorText(e, 'Impossible de créer le compte. Réessayez.')

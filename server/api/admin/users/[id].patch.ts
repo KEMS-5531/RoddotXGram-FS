@@ -111,25 +111,7 @@ export default defineEventHandler(async (event) => {
   }
 
   if (emailChanged || body.emailVerified !== undefined) {
-    if (requestedVerified) {
-      if (!(await isEmailVerified(userId, finalEmail))) {
-        const { error } = await supabase.from('activity').insert({
-          user_id: userId,
-          kind: 'email_verified',
-          label: finalEmail.toLowerCase(),
-          created_at: new Date().toISOString()
-        })
-        if (error) failSupabase(error, 'Impossible de valider l’adresse e-mail.')
-      }
-    } else {
-      const { error } = await supabase
-        .from('activity')
-        .delete()
-        .eq('user_id', userId)
-        .eq('kind', 'email_verified')
-        .eq('label', finalEmail.toLowerCase())
-      if (error) failSupabase(error, 'Impossible de retirer la vérification de l’adresse e-mail.')
-    }
+    await setEmailVerified(userId, finalEmail, requestedVerified)
   }
 
   if (passwordChanged) {

@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto'
 import type { SessionUser } from './auth'
 import { failSupabase } from './db'
 import { apiError } from './http'
-import { appBaseUrl, sendTransactionalEmail } from './mail'
+import { appBaseUrl, mailConfig, sendTransactionalEmail } from './mail'
 import { useSupabase } from './supabase'
 
 // L'état de vérification et les jetons sont stockés dans la table `activity`
@@ -108,7 +108,9 @@ export async function sendVerificationEmail(
 ): Promise<{ sent: boolean; devUrl?: string }> {
   const supabase = useSupabase()
 
-  if (options.enforceCooldown) {
+  // Le délai anti-spam ne s'applique que si un service d'envoi est configuré :
+  // sans fournisseur, on doit pouvoir régénérer immédiatement un lien de dev.
+  if (options.enforceCooldown && mailConfig().apiKey) {
     const { data: latest, error: latestError } = await supabase
       .from('activity')
       .select('id, created_at')
@@ -169,6 +171,50 @@ export async function sendVerificationEmail(
   }
 }
 
+/**
+ * Valide (ou retire) manuellement l'adresse e-mail d'un compte.
+ * Utilisé par le parcours normal et par l'action « sudo » de l'administration.
+ */
+export async function setEmailVerified(
+  userId: number,
+  email: string,
+  verified: boolean
+): Promise<boolean> {
+  const supabase = useSupabase()
+  const normalized = email.trim().toLowerCase()
+
+  if (verified) {
+    if (!(await isEmailVerified(userId, normalized))) {
+      const { error } = await supabase.from('activity').insert({
+        user_id: userId,
+        kind: VERIFIED_KIND,
+        label: normalized,
+        created_at: new Date().toISOString()
+      })
+      if (error) failSupabase(error, 'Impossible de valider l’adresse e-mail.')
+    }
+    // Un e-mail validé n'a plus besoin de lien de confirmation en attente.
+    const { error: cleanupError } = await supabase
+      .from('activity')
+      .delete()
+      .eq('user_id', userId)
+      .eq('kind', VERIFY_KIND)
+    if (cleanupError) {
+      console.error('[supabase]', cleanupError.code ?? '', cleanupError.message ?? '')
+    }
+    return true
+  }
+
+  const { error } = await supabase
+    .from('activity')
+    .delete()
+    .eq('user_id', userId)
+    .eq('kind', VERIFIED_KIND)
+    .eq('label', normalized)
+  if (error) failSupabase(error, 'Impossible de retirer la vérification de l’adresse e-mail.')
+  return false
+}
+
 export async function verifyEmailToken(token: string): Promise<{ userId: number }> {
   const normalized = token.trim().toLowerCase()
   if (!/^[a-f0-9]{64}$/.test(normalized)) {
@@ -203,24 +249,7 @@ export async function verifyEmailToken(token: string): Promise<{ userId: number 
     throw apiError(400, 'Le compte associé à ce lien n’existe plus.')
   }
 
-  if (!(await isEmailVerified(user.id, user.email))) {
-    const { error: verifyError } = await supabase.from('activity').insert({
-      user_id: user.id,
-      kind: VERIFIED_KIND,
-      label: user.email.toLowerCase(),
-      created_at: new Date().toISOString()
-    })
-    if (verifyError) failSupabase(verifyError, 'Impossible de valider l’adresse e-mail.')
-  }
-
-  const { error: cleanupError } = await supabase
-    .from('activity')
-    .delete()
-    .eq('user_id', user.id)
-    .eq('kind', VERIFY_KIND)
-  if (cleanupError) {
-    console.error('[supabase]', cleanupError.code ?? '', cleanupError.message ?? '')
-  }
+  await setEmailVerified(user.id, user.email, true)
 
   return { userId: user.id }
 }

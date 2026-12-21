@@ -42,6 +42,7 @@ const avatarInput = ref<HTMLInputElement | null>(null)
 const uploadingAvatar = ref(false)
 const deletingAvatar = ref(false)
 
+const verifyingId = ref<number | null>(null)
 const deleteTarget = ref<AdminUser | null>(null)
 const deleting = ref(false)
 
@@ -149,6 +150,23 @@ async function removeAvatar() {
   }
 }
 
+async function verifyEmail(item: AdminUser) {
+  if (verifyingId.value !== null) return
+  verifyingId.value = item.id
+  try {
+    const res = await $fetch<{ user: AdminUser }>(`/api/admin/users/${item.id}/verify-email`, {
+      method: 'POST'
+    })
+    applyUserUpdate(res.user)
+    if (item.id === currentUser.value?.id) await refreshUser()
+    toast.success(`L’adresse e-mail de ${item.pseudo} est maintenant vérifiée.`)
+  } catch (error) {
+    toast.error(apiErrorText(error, 'Impossible de confirmer cette adresse e-mail.'))
+  } finally {
+    verifyingId.value = null
+  }
+}
+
 async function confirmDelete() {
   const target = deleteTarget.value
   if (!target || deleting.value) return
@@ -241,6 +259,17 @@ async function confirmDelete() {
             </p>
           </div>
           <div class="flex shrink-0 flex-wrap gap-2">
+            <button
+              v-if="!item.emailVerified"
+              type="button"
+              class="btn btn-outline btn-sm gap-2 border-success/50 text-success hover:border-success hover:bg-success/10"
+              :disabled="verifyingId !== null"
+              @click="verifyEmail(item)"
+            >
+              <span v-if="verifyingId === item.id" class="loading loading-spinner loading-xs" />
+              <AppIcon v-else name="check" :size="13" />
+              Confirmer l’e-mail
+            </button>
             <button type="button" class="btn btn-outline btn-sm gap-2" @click="openEdit(item)">
               <AppIcon name="edit" :size="13" />
               Modifier
@@ -362,7 +391,8 @@ async function confirmDelete() {
           <span>
             <span class="block text-sm font-semibold">Adresse e-mail vérifiée</span>
             <span class="mt-0.5 block text-xs text-base-content/55">
-              Cochez pour valider manuellement l’adresse e-mail du membre, décochez pour retirer la vérification.
+              Cochez pour valider manuellement l’adresse e-mail du membre (sans attendre le lien envoyé par e-mail),
+              décochez pour retirer la vérification.
             </span>
           </span>
         </label>

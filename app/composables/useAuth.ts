@@ -14,9 +14,14 @@ export function useAuth() {
   }
 
   async function register(payload: { pseudo: string; email: string; password: string }) {
-    const res = await $fetch<{ user: User }>('/api/auth/register', { method: 'POST', body: payload })
+    const res = await $fetch<{
+      user: User
+      emailSent: boolean
+      emailError?: string
+      devVerificationUrl?: string
+    }>('/api/auth/register', { method: 'POST', body: payload })
     user.value = res.user
-    return res.user
+    return res
   }
 
   async function logout() {
