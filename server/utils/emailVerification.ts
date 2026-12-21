@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto'
 import type { SessionUser } from './auth'
 import { failSupabase } from './db'
 import { apiError } from './http'
-import { appBaseUrl, mailConfig, sendTransactionalEmail } from './mail'
+import { appBaseUrl, isMailConfigured, sendTransactionalEmail } from './mail'
 import { useSupabase } from './supabase'
 
 // L'état de vérification et les jetons sont stockés dans la table `activity`
@@ -110,7 +110,7 @@ export async function sendVerificationEmail(
 
   // Le délai anti-spam ne s'applique que si un service d'envoi est configuré :
   // sans fournisseur, on doit pouvoir régénérer immédiatement un lien de dev.
-  if (options.enforceCooldown && mailConfig().apiKey) {
+  if (options.enforceCooldown && isMailConfigured()) {
     const { data: latest, error: latestError } = await supabase
       .from('activity')
       .select('id, created_at')

@@ -13,6 +13,7 @@ export default defineNuxtConfig({
     supabasePublishableKey: '',
     supabaseBucket: 'roddo-archives',
     resendApiKey: '',
+    brevoApiKey: '',
     mailFrom: '',
     appUrl: ''
   },

@@ -22,12 +22,13 @@ export interface OutgoingMail {
 }
 
 const RESEND_API = 'https://api.resend.com'
+const BREVO_API = 'https://api.brevo.com/v3'
 const DEFAULT_DISPLAY_NAME = 'Roddotxgram'
 const FALLBACK_FROM = `${DEFAULT_DISPLAY_NAME} <onboarding@resend.dev>`
 
 // Domaines de messagerie publics : Resend ne peut pas les vérifier et refuse donc
-// d'envoyer avec une adresse de ce type. On cherche alors un domaine vérifié sur
-// le compte Resend, et à défaut on utilise l'expéditeur de test de Resend.
+// d'envoyer avec une adresse de ce type. Brevo, lui, accepte une adresse vérifiée
+// par code (Senders), ce qui permet d'envoyer sans posséder de domaine.
 const PUBLIC_MAIL_DOMAINS = new Set([
   'gmail.com', 'googlemail.com', 'outlook.com', 'outlook.fr', 'hotmail.com', 'hotmail.fr',
   'live.com', 'live.fr', 'msn.com', 'yahoo.com', 'yahoo.fr', 'icloud.com', 'me.com',
@@ -51,6 +52,10 @@ export interface MailConfig {
   configuredFrom: string
   displayName: string
   replyTo?: string
+}
+
+export interface BrevoConfig {
+  apiKey: string
 }
 
 function parseSender(from: string): ParsedSender {
@@ -82,10 +87,22 @@ export function mailConfig(): MailConfig {
     apiKey,
     configuredFrom,
     displayName: parsed.display,
-    // Une adresse publique ne peut pas servir d'expéditeur : elle devient la
-    // réponse afin que les destinataires puissent quand même répondre.
+    // Une adresse publique ne peut pas servir d'expéditeur chez Resend : elle
+    // devient l'adresse de réponse afin que les destinataires puissent répondre.
     ...(isPublicDomain(parsed.domain) ? { replyTo: parsed.address } : {})
   }
+}
+
+export function brevoConfig(): BrevoConfig {
+  const config = useRuntimeConfig()
+  return { apiKey: String(config.brevoApiKey || '').trim() }
+}
+
+export function isMailConfigured(): boolean {
+  const resend = mailConfig()
+  if (resend.apiKey) return true
+  const brevo = brevoConfig()
+  return Boolean(brevo.apiKey && resend.configuredFrom)
 }
 
 let domainCache: { apiKey: string; domains: string[]; expiresAt: number } | null = null
@@ -122,14 +139,14 @@ async function postToResend(apiKey: string, payload: Record<string, unknown>) {
   })
 }
 
-function mailSendError(status: number, detail: string, domain: string) {
+function resendSendError(status: number, detail: string, domain: string) {
   const normalized = detail.toLowerCase()
   let message: string
   if (normalized.includes('only send testing emails')) {
     message =
-      'Resend n’autorise l’expéditeur de test (onboarding@resend.dev) qu’à écrire à l’adresse du propriétaire du compte. Vérifiez un domaine dans Resend puis renseignez NUXT_MAIL_FROM (ex. « Roddotxgram <no-reply@votre-domaine.fr> »).'
+      'Resend n’autorise l’expéditeur de test (onboarding@resend.dev) qu’à écrire à l’adresse du propriétaire du compte. Configurez Brevo (NUXT_BREVO_API_KEY) ou vérifiez un domaine dans Resend puis renseignez NUXT_MAIL_FROM.'
   } else if (normalized.includes('domain') && (normalized.includes('not verified') || normalized.includes('verify'))) {
-    message = `Le domaine d’envoi${domain ? ` « ${domain} »` : ''} n’est pas vérifié dans Resend. Vérifiez-le dans Resend → Domains, puis mettez à jour NUXT_MAIL_FROM.`
+    message = `Le domaine d’envoi${domain ? ` « ${domain} »` : ''} n’est pas vérifié dans Resend. Vérifiez-le dans Resend → Domains, ou utilisez Brevo.`
   } else if (status === 401 || status === 403) {
     message =
       'Resend a refusé l’envoi : vérifiez NUXT_RESEND_API_KEY et NUXT_MAIL_FROM (l’expéditeur doit utiliser un domaine vérifié).'
@@ -139,14 +156,8 @@ function mailSendError(status: number, detail: string, domain: string) {
   return apiError(502, message)
 }
 
-export async function sendTransactionalEmail(mail: OutgoingMail): Promise<{ sent: boolean }> {
-  const { apiKey, configuredFrom, displayName, replyTo } = mailConfig()
-  if (!apiKey) {
-    // Sans fournisseur configuré, l'appelant journalise le lien de vérification côté serveur.
-    console.warn('[email] NUXT_RESEND_API_KEY absent : aucun e-mail envoyé.')
-    return { sent: false }
-  }
-
+async function sendViaResend(resend: MailConfig, mail: OutgoingMail): Promise<void> {
+  const { apiKey, configuredFrom, displayName, replyTo } = resend
   const configured = configuredFrom ? parseSender(configuredFrom) : null
   const configuredUsable = Boolean(configured?.domain) && !isPublicDomain(configured!.domain)
 
@@ -154,8 +165,7 @@ export async function sendTransactionalEmail(mail: OutgoingMail): Promise<{ sent
   let effectiveReplyTo = replyTo
 
   // Si l'expéditeur configuré est absent ou public (Gmail, Orange…), on essaie
-  // d'utiliser un domaine vérifié du compte Resend. C'est ce qui permet à
-  // l'envoi de fonctionner sans forcément connaître l'expéditeur exact.
+  // d'utiliser un domaine vérifié du compte Resend.
   if (!configuredUsable) {
     const [domain] = await listVerifiedDomains(apiKey)
     if (domain) {
@@ -179,8 +189,7 @@ export async function sendTransactionalEmail(mail: OutgoingMail): Promise<{ sent
   let detail = response.ok ? '' : await response.text().catch(() => '')
 
   // Domaine d'expédition refusé : on retente une fois avec un autre domaine
-  // vérifié du compte Resend (par exemple si NUXT_MAIL_FROM pointe vers un
-  // domaine qui n'a pas encore été validé).
+  // vérifié du compte Resend.
   if (!response.ok && response.status === 403 && configuredUsable) {
     const domains = await listVerifiedDomains(apiKey)
     const fallbackDomain = domains.find((domain) => domain !== configured!.domain)
@@ -199,8 +208,103 @@ export async function sendTransactionalEmail(mail: OutgoingMail): Promise<{ sent
 
   if (!response.ok) {
     console.error(`[email] Resend ${response.status} : ${detail.slice(0, 300)}`)
-    throw mailSendError(response.status, detail, configured?.domain ?? '')
+    throw resendSendError(response.status, detail, configured?.domain ?? '')
+  }
+}
+
+function brevoSendError(status: number, detail: string) {
+  const normalized = detail.toLowerCase()
+  const senderIssue =
+    status === 401 ||
+    status === 403 ||
+    normalized.includes('sender') ||
+    normalized.includes('not verified') ||
+    normalized.includes('unauthorized')
+  const message = senderIssue
+    ? 'Brevo a refusé l’envoi : vérifiez NUXT_BREVO_API_KEY et que l’adresse de NUXT_MAIL_FROM est bien un expéditeur vérifié dans Brevo (Senders).'
+    : 'Brevo n’a pas pu envoyer l’e-mail. Réessayez dans un instant.'
+  return apiError(502, message)
+}
+
+async function sendViaBrevo(brevo: BrevoConfig, senderFrom: string, mail: OutgoingMail): Promise<void> {
+  const sender = parseSender(senderFrom)
+  const senderName = sender.display || DEFAULT_DISPLAY_NAME
+  const response = await fetch(`${BREVO_API}/smtp/email`, {
+    method: 'POST',
+    headers: {
+      'api-key': brevo.apiKey,
+      'Content-Type': 'application/json',
+      Accept: 'application/json'
+    },
+    body: JSON.stringify({
+      sender: { name: senderName, email: sender.address },
+      to: [{ email: mail.to }],
+      replyTo: { name: senderName, email: sender.address },
+      subject: mail.subject,
+      htmlContent: mail.html,
+      textContent: mail.text
+    })
+  })
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '')
+    console.error(`[email] Brevo ${response.status} : ${detail.slice(0, 300)}`)
+    throw brevoSendError(response.status, detail)
+  }
+}
+
+export async function sendTransactionalEmail(mail: OutgoingMail): Promise<{ sent: boolean }> {
+  const resend = mailConfig()
+  const brevo = brevoConfig()
+  const parsedFrom = resend.configuredFrom ? parseSender(resend.configuredFrom) : null
+  const brevoReady = Boolean(brevo.apiKey && parsedFrom?.address)
+  const resendReady = Boolean(resend.apiKey)
+
+  if (!resendReady && !brevo.apiKey) {
+    // Sans fournisseur configuré, l'appelant journalise le lien de vérification côté serveur.
+    console.warn('[email] Aucun service d’envoi configuré (NUXT_RESEND_API_KEY ou NUXT_BREVO_API_KEY) : aucun e-mail envoyé.')
+    return { sent: false }
   }
 
-  return { sent: true }
+  if (!resendReady && brevo.apiKey && !brevoReady) {
+    throw apiError(
+      502,
+      'Brevo est configuré mais NUXT_MAIL_FROM est manquant : renseignez l’adresse expéditrice vérifiée dans Brevo (ex. « Roddotxgram <ton-adresse@gmail.com> »).'
+    )
+  }
+
+  const sendWithResend = () => sendViaResend(resend, mail)
+  const sendWithBrevo = () => sendViaBrevo(brevo, resend.configuredFrom, mail)
+
+  const resendReadySender =
+    resendReady && Boolean(parsedFrom?.domain) && !isPublicDomain(parsedFrom!.domain)
+  const attempts: Array<() => Promise<void>> = []
+
+  // Priorité à Resend si l'expéditeur configuré est un domaine personnalisé ;
+  // sinon Brevo (cas Netlify sans domaine avec une adresse vérifiée).
+  if (resendReady && (resendReadySender || !brevoReady)) {
+    attempts.push(sendWithResend)
+    if (brevoReady) attempts.push(sendWithBrevo)
+  } else {
+    if (brevoReady) attempts.push(sendWithBrevo)
+    if (resendReady) attempts.push(sendWithResend)
+  }
+
+  let firstError: unknown
+  let lastError: unknown
+  for (const attempt of attempts) {
+    try {
+      await attempt()
+      return { sent: true }
+    } catch (error) {
+      if (!firstError) firstError = error
+      lastError = error
+    }
+  }
+
+  throw (
+    firstError ??
+    lastError ??
+    apiError(502, 'Le service d’envoi d’e-mails a échoué. Réessayez dans un instant.')
+  )
 }
