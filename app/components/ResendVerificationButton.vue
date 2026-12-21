@@ -17,7 +17,7 @@ async function resend() {
     } else if (res.sent) {
       toast.success('Un nouvel e-mail de vérification vous a été envoyé.')
     } else {
-      toast.info('E-mail non envoyé : vérifiez la configuration SMTP du serveur.')
+      toast.info('E-mail non envoyé : le service d’envoi n’est pas configuré sur le serveur.')
     }
   } catch (e) {
     toast.error(apiErrorText(e, 'Impossible d’envoyer l’e-mail de vérification.'))
