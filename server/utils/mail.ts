@@ -141,10 +141,20 @@ async function postToResend(apiKey: string, payload: Record<string, unknown>) {
 
 function resendSendError(status: number, detail: string, domain: string) {
   const normalized = detail.toLowerCase()
+  const brevoDetected = Boolean(brevoConfig().apiKey)
+  const configuredFrom = String(useRuntimeConfig().mailFrom || '').trim()
   let message: string
   if (normalized.includes('only send testing emails')) {
-    message =
-      'Resend n’autorise l’expéditeur de test (onboarding@resend.dev) qu’à écrire à l’adresse du propriétaire du compte. Configurez Brevo (NUXT_BREVO_API_KEY) ou vérifiez un domaine dans Resend puis renseignez NUXT_MAIL_FROM.'
+    if (!brevoDetected) {
+      message =
+        'Aucun service d’envoi utilisable : NUXT_BREVO_API_KEY n’est pas détecté côté serveur. Dans Netlify → Site configuration → Environment variables, ajoutez NUXT_BREVO_API_KEY et NUXT_MAIL_FROM (adresse vérifiée dans Brevo → Senders), puis redéployez.'
+    } else if (!configuredFrom) {
+      message =
+        'NUXT_MAIL_FROM est manquant : renseignez l’adresse expéditrice vérifiée dans Brevo (ex. « Roddotxgram <ton-adresse@gmail.com> »), puis redéployez.'
+    } else {
+      message =
+        'Resend n’autorise l’expéditeur de test (onboarding@resend.dev) qu’à écrire au propriétaire du compte, et l’envoi de secours via Brevo a échoué. Vérifiez que l’adresse de NUXT_MAIL_FROM est bien vérifiée dans Brevo → Senders.'
+    }
   } else if (normalized.includes('domain') && (normalized.includes('not verified') || normalized.includes('verify'))) {
     message = `Le domaine d’envoi${domain ? ` « ${domain} »` : ''} n’est pas vérifié dans Resend. Vérifiez-le dans Resend → Domains, ou utilisez Brevo.`
   } else if (status === 401 || status === 403) {
@@ -265,6 +275,10 @@ export async function sendTransactionalEmail(mail: OutgoingMail): Promise<{ sent
     console.warn('[email] Aucun service d’envoi configuré (NUXT_RESEND_API_KEY ou NUXT_BREVO_API_KEY) : aucun e-mail envoyé.')
     return { sent: false }
   }
+
+  console.info(
+    `[email] Fournisseurs détectés — Resend: ${resendReady ? 'oui' : 'non'}, Brevo: ${brevo.apiKey ? 'oui' : 'non'}, expéditeur: ${parsedFrom?.domain || 'absent'}.`
+  )
 
   if (!resendReady && brevo.apiKey && !brevoReady) {
     throw apiError(
